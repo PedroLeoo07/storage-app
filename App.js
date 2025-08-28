@@ -1,20 +1,16 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState, useEffect }from "react";
+import {View, Text, TextInput, Button, StyleSheet} from "react-native";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { StatusBar } from "react-native-web";
 
 export default function App() {
+
+  //Estados: o que o usuario digita e o nome salvo
+  const [name, setName] = useState('');
+  const [nomeSalvo, setNomeSalvo] = useState;
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+
+  )
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

@@ -19,7 +19,26 @@ export default function App() {
   })
 
   return (
-
+    <View style={styles.container}>
+      <Text style={styles.titulo}>Digite seu nome:</Text>
+      <TextInput 
+        placeholder="Ex: Maria"
+        style={styles.input}
+        onChangeText={(texto) => setNome(texto)}
+      />
+      <Button 
+        title="Salvar nome"
+        onPress={async () => {
+          await AsyncStorage.setItem('nomeUsuario', nome);
+          setNomeSalvo(nome);
+          setNome('');
+        }}
+      />
+      {nomeSalvo.length > 0 && (
+        <Text style={styles.texto}>Seu nome é: {nomeSalvo}</Text>
+      )}
+      <StatusBar style="auto" />
+    </View>
   )
 }
 
